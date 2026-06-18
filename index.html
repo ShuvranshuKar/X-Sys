@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shuvranshu — Shuv</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0A0A0A;
+      --off-white: #F0EDE8;
+      --gold: #C9A84C;
+      --grey: #3A3A3A;
+      --mid: #8A8580;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--off-white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.6rem 3rem;
+      mix-blend-mode: normal;
+    }
+
+    nav::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.9) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-decoration: none;
+      position: relative;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      list-style: none;
+      position: relative;
+    }
+
+    .nav-links a {
+      color: var(--mid);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--off-white); }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4.5rem, 11vw, 11rem);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.4rem;
+    }
+
+    .hero-name .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-name .line span {
+      display: block;
+      transform: translateY(110%);
+      animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-name .line:nth-child(1) span { animation-delay: 0.5s; }
+    .hero-name .line:nth-child(2) span {
+      animation-delay: 0.65s;
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      color: var(--mid);
+      max-width: 38ch;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.1s forwards;
+    }
+
+    .hero-cities {
+      position: absolute;
+      bottom: 2.8rem;
+      left: 0; right: 0;
+      overflow: hidden;
+      border-top: 1px solid var(--grey);
+      padding-top: 1.2rem;
+    }
+
+    .cities-ticker {
+      display: flex;
+      gap: 5rem;
+      white-space: nowrap;
+      animation: ticker 18s linear infinite;
+      padding-left: 100%;
+    }
+
+    .cities-ticker span {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+
+    .cities-ticker .dot {
+      color: var(--gold);
+      letter-spacing: 0;
+    }
+
+    /* ── GOLD RULE ── */
+    .rule {
+      width: 3rem;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 9rem 8vw;
+      border-top: 1px solid var(--grey);
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── STORY ── */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .story-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--off-white);
+    }
+
+    .story-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .story-body {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--mid);
+    }
+
+    .story-body p + p { margin-top: 1.4rem; }
+
+    /* ── CAREER ── */
+    .career-items { display: flex; flex-direction: column; gap: 0; }
+
+    .career-item {
+      display: grid;
+      grid-template-columns: 1fr 2fr auto;
+      gap: 2rem;
+      align-items: baseline;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--grey);
+      transition: opacity 0.3s;
+    }
+
+    .career-items:hover .career-item { opacity: 0.4; }
+    .career-items:hover .career-item:hover { opacity: 1; }
+
+    .career-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--off-white);
+    }
+
+    .career-org {
+      font-size: 0.85rem;
+      color: var(--mid);
+      letter-spacing: 0.05em;
+    }
+
+    .career-detail {
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-align: right;
+    }
+
+    /* ── INTERESTS ── */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .interest-card {
+      background: var(--grey);
+      padding: 3rem 2.4rem;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: background 0.4s;
+    }
+
+    .interest-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateY(100%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .interest-card:hover::before { transform: translateY(0); }
+
+    .interest-card:hover .interest-title,
+    .interest-card:hover .interest-desc { color: var(--black); }
+
+    .interest-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.4rem;
+      position: relative;
+      z-index: 1;
+      display: block;
+    }
+
+    .interest-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--off-white);
+      margin-bottom: 0.6rem;
+      position: relative;
+      z-index: 1;
+      transition: color 0.3s;
+    }
+
+    .interest-desc {
+      font-size: 0.8rem;
+      color: var(--mid);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+      transition: color 0.3s;
+    }
+
+    /* ── SPORTS ── */
+    .sports-row {
+      display: flex;
+      gap: 2px;
+    }
+
+    .sport-card {
+      flex: 1;
+      padding: 3rem 2.4rem;
+      border: 1px solid var(--grey);
+      position: relative;
+      transition: border-color 0.3s;
+    }
+
+    .sport-card:hover { border-color: var(--gold); }
+
+    .sport-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      color: var(--grey);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .sport-team {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--off-white);
+      margin-bottom: 0.4rem;
+    }
+
+    .sport-league {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .sport-note {
+      font-size: 0.78rem;
+      color: var(--mid);
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-top: 1px solid var(--grey);
+      padding: 8rem 8vw;
+    }
+
+    .contact-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 7rem);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 3rem;
+      max-width: 16ch;
+    }
+
+    .contact-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .contact-link {
+      color: var(--mid);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--grey);
+      padding-bottom: 0.3rem;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .contact-link:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 8vw;
+      border-top: 1px solid var(--grey);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      color: var(--grey);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-built {
+      font-size: 0.7rem;
+      color: var(--grey);
+      font-style: italic;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes slideUp {
+      to { transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── CURSOR DOT ── */
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s;
+      mix-blend-mode: screen;
+    }
+
+    /* ── MEDIA QUERIES ── */
+    @media (max-width: 768px) {
+      nav { padding: 1.4rem 1.8rem; }
+      .nav-links { gap: 1.4rem; }
+      section { padding: 5rem 6vw; }
+      #hero { padding: 0 6vw; }
+      .story-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .interests-grid { grid-template-columns: 1fr; }
+      .sports-row { flex-direction: column; }
+      .career-item { grid-template-columns: 1fr; gap: 0.4rem; }
+      .career-detail { text-align: left; }
+      .contact-links { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">S.</a>
+    <ul class="nav-links">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#interests">Interests</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">Cuttack · Mysore · Nagpur · Mumbai — and counting</p>
+    <h1 class="hero-name">
+      <span class="line"><span>Shuvranshu.</span></span>
+      <span class="line"><span>Call me Shuv.</span></span>
+    </h1>
+    <p class="hero-sub">Engineer. Auditor. MBA student. Sports tragic.<br>Photographer of fleeting light, collector of mechanical things.</p>
+
+    <div class="hero-cities">
+      <div class="cities-ticker" id="ticker">
+        <span>Cuttack</span><span class="dot">·</span>
+        <span>Mysore</span><span class="dot">·</span>
+        <span>Nagpur</span><span class="dot">·</span>
+        <span>Mumbai</span><span class="dot">·</span>
+        <span>KIIT '23</span><span class="dot">·</span>
+        <span>KPMG</span><span class="dot">·</span>
+        <span>MBA</span><span class="dot">·</span>
+        <span>Man United</span><span class="dot">·</span>
+        <span>LA Lakers</span><span class="dot">·</span>
+        <span>Max Verstappen</span><span class="dot">·</span>
+        <!-- duplicate for seamless loop -->
+        <span>Cuttack</span><span class="dot">·</span>
+        <span>Mysore</span><span class="dot">·</span>
+        <span>Nagpur</span><span class="dot">·</span>
+        <span>Mumbai</span><span class="dot">·</span>
+        <span>KIIT '23</span><span class="dot">·</span>
+        <span>KPMG</span><span class="dot">·</span>
+        <span>MBA</span><span class="dot">·</span>
+        <span>Man United</span><span class="dot">·</span>
+        <span>LA Lakers</span><span class="dot">·</span>
+        <span>Max Verstappen</span><span class="dot">·</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story">
+    <p class="section-label reveal">About</p>
+    <div class="story-grid reveal">
+      <div>
+        <h2 class="story-headline">
+          Born in Cuttack.<br>
+          Raised on <em>curiosity.</em><br>
+          Currently auditing life.
+        </h2>
+      </div>
+      <div class="story-body">
+        <p>I'm a kid from Cuttack who grew up in Mysore and picked up cities along the way — Nagpur, Mumbai — like Pokémon cards. Depending on who's asking, I can sound local in three different places.</p>
+        <p>An engineer by degree from KIIT, I spent nearly three years at KPMG as a cybersecurity and technology audit consultant — professionally asking people for evidence and documentation. Then I decided to audit my own career choices and ended up pursuing an MBA.</p>
+        <p>Somewhere in between: I fell hard for photography, became mildly obsessed with airplanes and mechanical watches, started writing the occasional inspirational piece, and developed strong opinions about football that I share freely on YouTube.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER -->
+  <section id="career">
+    <p class="section-label reveal">Career</p>
+    <div class="career-items">
+      <div class="career-item reveal">
+        <div class="career-role">MBA Student</div>
+        <div class="career-org">Pursuing strategic leadership, management & business fundamentals</div>
+        <div class="career-detail">2024 — Present</div>
+      </div>
+      <div class="career-item reveal">
+        <div class="career-role">Cybersecurity & Technology Audit Consultant</div>
+        <div class="career-org">KPMG</div>
+        <div class="career-detail">2023 — 2024 · ~3 yrs</div>
+      </div>
+      <div class="career-item reveal">
+        <div class="career-role">B.Tech — Engineering</div>
+        <div class="career-org">KIIT University</div>
+        <div class="career-detail">Batch of '23</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests">
+    <p class="section-label reveal">Beyond the résumé</p>
+    <div class="interests-grid reveal">
+      <div class="interest-card">
+        <span class="interest-icon">📷</span>
+        <div class="interest-title">Photography</div>
+        <div class="interest-desc">Chasing light in places most people walk past. Every frame is an argument for slowing down.</div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">✈️</span>
+        <div class="interest-title">Aviation</div>
+        <div class="interest-desc">There's something theological about a machine that heavy lifting off the ground. Still not over it.</div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">⌚</span>
+        <div class="interest-title">Watches</div>
+        <div class="interest-desc">Mechanical watchmaking is engineering as poetry. The collection keeps growing. No regrets.</div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">📖</span>
+        <div class="interest-title">Reading & Writing</div>
+        <div class="interest-desc">Books for perspective. Writing to make sense of it. The occasional inspirational piece that surprises even me.</div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">⚽</span>
+        <div class="interest-title">Football Watchalongs</div>
+        <div class="interest-desc">On YouTube, with full commentary, questionable predictions, and emotional damage that heals by next weekend.</div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">🎬</span>
+        <div class="interest-title">Binge-Watching</div>
+        <div class="interest-desc">45 minutes of deliberation, 3 episodes deep, 1 AM. The algorithm respects my commitment.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPORTS -->
+  <section id="sports" style="border-top: 1px solid var(--grey); padding: 9rem 8vw;">
+    <p class="section-label reveal">Allegiances</p>
+    <p style="font-size:0.85rem; color:var(--mid); margin-bottom:3rem; max-width:50ch;" class="reveal">Three teams. Every known human emotion — often before breakfast. Character building, apparently.</p>
+    <div class="sports-row reveal">
+      <div class="sport-card">
+        <div class="sport-number">20</div>
+        <div class="sport-team">Manchester United</div>
+        <div class="sport-league">Premier League · Football</div>
+        <div class="sport-note">A test of faith disguised as a football club.</div>
+      </div>
+      <div class="sport-card">
+        <div class="sport-number">24</div>
+        <div class="sport-team">LA Lakers</div>
+        <div class="sport-league">NBA · Basketball</div>
+        <div class="sport-note">Purple and gold runs deep. Always.</div>
+      </div>
+      <div class="sport-card">
+        <div class="sport-number">1</div>
+        <div class="sport-team">Max Verstappen</div>
+        <div class="sport-league">Formula 1 · Racing</div>
+        <div class="sport-note">Watching brilliance at 300+ km/h. Never gets old.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="contact-headline reveal">
+      Let's be in<br><em>touch.</em>
+    </h2>
+    <p class="reveal" style="font-size:0.9rem; color:var(--mid); margin-bottom:3rem; max-width:44ch; line-height:1.8;">Whether it's a conversation about strategy, a football debate, or just good taste in watches — I'm in.</p>
+    <div class="contact-links reveal">
+      <a href="https://www.linkedin.com/in/shuvranshukar" target="_blank" class="contact-link">LinkedIn</a>
+      <a href="https://www.instagram.com/theshuvranshukar/" target="_blank" class="contact-link">Instagram</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-copy">© 2025 Shuvranshu</span>
+    <span class="footer-built">Designed with intent. Built with care.</span>
+  </footer>
+
+  <script>
+    // ── Cursor dot
+    const dot = document.getElementById('cursorDot');
+    document.addEventListener('mousemove', e => {
+      dot.style.left = e.clientX - 3 + 'px';
+      dot.style.top  = e.clientY - 3 + 'px';
+    });
+
+    // ── Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    // ── Stagger sibling reveals inside grids/rows
+    document.querySelectorAll('.interests-grid, .sports-row, .career-items').forEach(parent => {
+      const children = parent.querySelectorAll('.interest-card, .sport-card, .career-item');
+      const parentIO = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          children.forEach((child, i) => {
+            child.style.opacity = '0';
+            child.style.transform = 'translateY(24px)';
+            child.style.transition = 'opacity 0.7s ease, transform 0.7s cubic-bezier(0.16,1,0.3,1)';
+            setTimeout(() => {
+              child.style.opacity = '1';
+              child.style.transform = 'translateY(0)';
+            }, 100 + i * 90);
+          });
+          parentIO.unobserve(parent);
+        }
+      }, { threshold: 0.1 });
+      parentIO.observe(parent);
+    });
+  </script>
+</body>
+</html>	
